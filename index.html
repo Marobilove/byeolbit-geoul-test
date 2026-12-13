@@ -124,7 +124,7 @@ button small{display:block;font:13px/1.2 "Gowun Dodum",sans-serif;color:var(--mu
   <div class="gcard">
     <h2 id="gateT">별빛 거울 설치 안내</h2>
     <p class="gsub">지인들과 테스트하는 버전이에요. 편한 방법을 고르세요.</p>
-    <a id="gLocal" class="gbtn alt" href="https://marobilove.github.io/byeolbit-geoul-test/" hidden>설치되는 주소에서 열기</a>
+    <a id="gLocal" class="gbtn alt" href="https://marobilove.github.io/byeolbit-geoul-test/">설치되는 주소에서 열기</a>
 
     <div class="gopt" id="gHomeBox">
       <h3>① 홈 화면에 설치</h3>
@@ -634,9 +634,9 @@ if(!load())S=fresh();resize();startLevel(S.cur);requestAnimationFrame(frame);
   // 설정의 「설치 안내 다시 보기」에서 다시 열 수 있도록 지우지 않고 숨겨요
   window.showInstallGate=function(){gate.hidden=false;document.getElementById("gStart").focus()};
   // 폰에서 파일(file://)로 열면 홈 화면 설치가 안 되므로 설치 가능한 주소로 바로 보내요.
-  if(location.protocol==="file:"&&/Android|iPhone|iPad/i.test(navigator.userAgent)){location.replace("https://marobilove.github.io/byeolbit-geoul-test/");return}
+  if(location.protocol!=="https:"&&/Android|iPhone|iPad/i.test(navigator.userAgent)){location.replace("https://marobilove.github.io/byeolbit-geoul-test/");return}
   // 파일(file://)로 열면 홈 화면 설치가 안 돼요. 설치 가능한 주소로 안내해요.
-  if(location.protocol==="file:")document.getElementById("gLocal").hidden=false;
+  if(location.protocol==="https:")document.getElementById("gLocal").hidden=true;
   if(skip)gate.hidden=true;
   document.getElementById("gApk").setAttribute("href",APK_URL);
   if(isIOS)document.getElementById("gApkBox").hidden=true;
