@@ -1,5 +1,5 @@
 // 별빛 거울 오프라인 캐시: 처음 한 번 연 뒤에는 인터넷 없이도 열려요.
-const CACHE = "byeolbit-v5";
+const CACHE = "byeolbit-v6";
 const FILES = [
   "./",
   "./index.html",
@@ -16,6 +16,8 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  // APK 파일은 캐시하지 않아요. 항상 최신 파일을 받아요.
+  if (new URL(e.request.url).pathname.includes("/APK_완성본/")) return;
   e.respondWith(
     caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok && new URL(e.request.url).origin === self.location.origin) {
