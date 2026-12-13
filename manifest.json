@@ -1,0 +1,17 @@
+{
+  "name": "별빛 거울 (테스트 버전)",
+  "short_name": "별빛 거울",
+  "description": "밤하늘 거울 퍼즐. 거울로 별빛을 행성까지 보내 보세요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1030",
+  "theme_color": "#0b1030",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
