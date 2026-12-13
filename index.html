@@ -591,13 +591,14 @@ function showList(pg){const per=25,pages=Math.ceil(MAXLV/per);pg=Math.max(0,Math
  const sk=$("skip");sk.disabled=won||S.cur>=MAXLV;sk.onclick=()=>{close();showAd(()=>{const n=L.n;if(!(n in S.stars))S.stars[n]=0;if(S.open<=n)S.open=n+1;save();startLevel(n+1)})}}
 let resetArm=false;
 function showSet(){resetArm=false;open(`<h2>설정</h2><div class="toggle"><span>효과음</span><button id="snd">${S.sound?"켜짐":"꺼짐"}</button></div>
- <div class="btns"><button id="how">하는 법 다시 보기</button><button id="gateAgain">설치 안내 다시 보기</button></div>
+ <div class="btns"><button id="how">하는 법 다시 보기</button><button id="gateAgain">설치 안내 다시 보기</button><button id="installSet" hidden>홈 화면에 설치</button></div>
  <p class="note">광고 자리는 테스트용이에요. 버튼을 누르면 3초짜리 가짜 화면만 나오고 진짜 광고는 나오지 않아요. 기록은 이 브라우저에만 저장돼요.</p>
  <p class="note">외계행성 이름: 국제천문연맹(IAU) NameExoWorlds 2019·2022 공식 결과. 한라·아라·백두·마루 말고는 공식 한글 이름이 없어서, 원래 이름을 소리 나는 대로 한글로 적었어요. 거리는 위키백과 목록 기준 대략값이에요.</p>
  <div class="btns"><button id="rst">기록 모두 지우기</button><button id="cl">닫기</button></div><p class="note">별빛 거울 0.3.3 · 웹 테스트판</p>`);
  $("snd").onclick=()=>{S.sound=!S.sound;$("snd").textContent=S.sound?"켜짐":"꺼짐";sfx("tap");save()};
  $("how").onclick=showRules;
  $("gateAgain").onclick=()=>{close();if(window.showInstallGate)window.showInstallGate()};
+ if(window.installReady){$("installSet").hidden=false;$("installSet").onclick=()=>window.installReady()};
  $("rst").onclick=()=>{if(!resetArm){resetArm=true;$("rst").textContent="정말 지울까요? 한 번 더 누르면 지워져요";return}S=fresh();S.ruleSeen=true;save();close();startLevel(1)};
  $("cl").onclick=close}
 
@@ -641,13 +642,15 @@ if(!load())S=fresh();resize();startLevel(S.cur);requestAnimationFrame(frame);
   if(standalone){document.getElementById("gHomeBox").hidden=true}
   var deferred=null,installBtn=document.getElementById("gInstall");
   // 설치 가능한 브라우저(안드로이드 Chrome, PC Chrome/Edge)는 이 이벤트가 오면 버튼을 보여 줘요
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;installBtn.hidden=false});
-  window.addEventListener("appinstalled",function(){deferred=null;installBtn.hidden=true;document.getElementById("gHomeBox").hidden=true});
-  installBtn.onclick=function(){
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;installBtn.hidden=false;window.installReady=doInstall});
+  window.addEventListener("appinstalled",function(){deferred=null;window.installReady=null;installBtn.hidden=true;document.getElementById("gHomeBox").hidden=true});
+  function doInstall(){
     if(!deferred)return;
-    deferred.prompt();
-    deferred.userChoice.then(function(){deferred=null;installBtn.hidden=true});
-  };
+    var d=deferred;deferred=null;installBtn.hidden=true;
+    var el=document.getElementById("installSet");if(el)el.hidden=true;
+    d.prompt();
+  }
+  installBtn.onclick=doInstall;
   function startGame(e){
     if(e&&e.cancelable)e.preventDefault();
     if(gate.hidden)return;
