@@ -633,6 +633,8 @@ if(!load())S=fresh();resize();startLevel(S.cur);requestAnimationFrame(frame);
   try{skip=localStorage.getItem(KEY)==="1"}catch(e){}
   // 설정의 「설치 안내 다시 보기」에서 다시 열 수 있도록 지우지 않고 숨겨요
   window.showInstallGate=function(){gate.hidden=false;document.getElementById("gStart").focus()};
+  // 폰에서 파일(file://)로 열면 홈 화면 설치가 안 되므로 설치 가능한 주소로 바로 보내요.
+  if(location.protocol==="file:"&&/Android|iPhone|iPad/i.test(navigator.userAgent)){location.replace("https://marobilove.github.io/byeolbit-geoul-test/");return}
   // 파일(file://)로 열면 홈 화면 설치가 안 돼요. 설치 가능한 주소로 안내해요.
   if(location.protocol==="file:")document.getElementById("gLocal").hidden=false;
   if(skip)gate.hidden=true;

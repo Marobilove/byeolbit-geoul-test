@@ -1,5 +1,5 @@
 // 별빛 거울 오프라인 캐시: 처음 한 번 연 뒤에는 인터넷 없이도 열려요.
-const CACHE = "byeolbit-v4";
+const CACHE = "byeolbit-v5";
 const FILES = [
   "./",
   "./index.html",
